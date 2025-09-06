@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking - Summit Terrace Restaurant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Book Your Stay & Adventures</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="branches.html">Branches</a>
+    <a href="adventures.html">Adventures</a>
+    <a href="restaurants.html">Restaurants</a>
+    <a href="booking.html">Booking</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Hotel Room Booking</h2>
+  <form id="bookingForm">
+  <!-- Branch selection -->
+  <label for="branch">Choose Branch:</label>
+  <select id="branch" required>
+    <option value="">--Select Branch--</option>
+    <option value="Colombo">Colombo</option>
+    <option value="Kandy">Kandy</option>
+    <option value="Galle">Galle</option>
+  </select>
+
+  <!-- Restaurant selection -->
+  <label for="restaurant">Choose Restaurant:</label>
+  <select id="restaurant" required>
+    <option value="">--Select Restaurant--</option>
+    <option value="Ocean View">Ocean View (Colombo)</option>
+    <option value="Garden Dine">Garden Dine (Kandy)</option>
+    <option value="Sky Lounge">Sky Lounge (Galle)</option>
+  </select>
+    <label>Room Type:</label>
+    <select id="roomType">
+      <option value="25000">Single - 25,000 LKR</option>
+      <option value="35000">Double - 35,000 LKR</option>
+      <option value="40000">Triple - 40,000 LKR</option>
+    </select>
+
+    <label>Number of Rooms:</label>
+    <input type="number" id="numRooms" value="1" min="1">
+
+    <label>Adults:</label>
+    <input type="number" id="adults" value="1" min="1">
+
+    <label>Children (above 5 yrs):</label>
+    <input type="number" id="children" value="0" min="0">
+
+    <label>Duration of stay (days):</label>
+    <input type="number" id="duration" value="1" min="1">
+
+    <label>Extra Requirements:</label><br>
+    <input type="checkbox" id="wifi"> WiFi<br>
+    <input type="checkbox" id="poolView"> Pool View<br>
+    <input type="checkbox" id="gardenView"> Garden View<br>
+    <input type="checkbox" id="extraBed"> Extra Bed (+8,000 LKR)<br>
+
+    <label>Promo Code:</label>
+    <input type="text" id="promo">
+
+    <div class="booking-buttons">
+      <button type="button" onclick="checkHotelCost()">Check Cost</button>
+      <button type="button" onclick="bookNow()">Book Now</button>
+      <button type="button" onclick="saveFavourite()">Add to Favourites</button>
+      <button type="button" onclick="loadFavourite()">Load Favourite</button>
+      <button type="button" onclick="checkLoyalty()">Check Loyalty Points</button>
+    </div>
+  </form>
+
+  <h2>Adventure Booking</h2>
+  <form id="adventureForm">
+    <label>Adventure:</label>
+    <select id="adventure">
+      <option value="diving">Diving</option>
+      <option value="Hiking">Hiking</option>
+      <option value="Safari">Safari</option>
+    </select>
+
+    <label>Participants:</label>
+    Adults: <input type="number" id="advAdults" value="0" min="0">
+    Children (above 5 yrs): <input type="number" id="advChildren" value="0" min="0"><br>
+
+    <label>Nationality:</label>
+    <select id="nationality">
+      <option value="local">Local</option>
+      <option value="foreign">Foreign</option>
+    </select>
+
+    <label>Guide required:</label>
+    <input type="checkbox" id="guide"> Yes<br>
+
+    <div class="adv-buttons">
+  <button type="button" onclick="checkAdventureCost()">Check Cost</button>
+  <button type="button" onclick="bookAdventure()">Book Adventure</button>
+  <button type="button" onclick="saveAdventureFavourite()">Add Adventure to Favourites</button>
+  <button type="button" onclick="loadAdventureFavourite()">Load Adventure Favourite</button>
+</div>
+
+    <button type="button" onclick="bookAdventure()">Book Adventure</button>
+  </form>
+
+  <h2>Booking Summary</h2>
+  <p><strong>Current Booking:</strong> <span id="currentBooking">None</span></p>
+  <p><strong>Current Cost:</strong> <span id="currentCost">0</span> LKR</p>
+  <p><strong>Overall Booking:</strong> <span id="overallBooking">None</span></p>
+  <p><strong>Overall Cost:</strong> <span id="overallCost">0</span> LKR</p>
+</main>
+
+<footer>
+  <p>&copy; 2025 Summit Terrace Restaurant | Booking Page</p>
+</footer>
+
+<script src="booking.js"></script>
+</body>
+</html>
